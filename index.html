@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AttendTrack — Student Attendance Dashboard</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <div class="app-shell">
     <!-- Mobile Sidebar Backdrop -->
@@ -15,7 +17,8 @@
     <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
             <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
             <path d="M6 12v5c3 3 9 3 12 0v-5" />
           </svg>
@@ -28,7 +31,8 @@
 
       <nav class="nav-menu">
         <button class="nav-item active" data-view="overview" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
             <rect x="3" y="3" width="7" height="9" rx="1" />
             <rect x="14" y="3" width="7" height="5" rx="1" />
             <rect x="14" y="12" width="7" height="9" rx="1" />
@@ -38,7 +42,8 @@
         </button>
 
         <button class="nav-item" data-view="attendance" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
             <path d="M9 11l3 3L22 4" />
             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
           </svg>
@@ -46,7 +51,8 @@
         </button>
 
         <button class="nav-item" data-view="students" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
             <circle cx="9" cy="7" r="4" />
             <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
@@ -56,7 +62,8 @@
         </button>
 
         <button class="nav-item" data-view="reports" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
             <line x1="18" y1="20" x2="18" y2="10" />
             <line x1="12" y1="20" x2="12" y2="4" />
             <line x1="6" y1="20" x2="6" y2="14" />
@@ -75,7 +82,8 @@
           <button class="btn-link" type="button" id="viewAtRiskBtn">Review list &rarr;</button>
         </div>
 
-        <button id="resetDataBtn" class="btn-ghost btn-sm full-width" type="button" title="Restore initial sample dataset">
+        <button id="resetDataBtn" class="btn-ghost btn-sm full-width" type="button"
+          title="Restore initial sample dataset">
           Reset Demo Data
         </button>
       </div>
@@ -113,7 +121,8 @@
           </label>
 
           <button id="exportCsvBtn" class="btn-secondary" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
@@ -130,7 +139,8 @@
           </button>
 
           <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle theme">
-            <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="5" />
               <line x1="12" y1="1" x2="12" y2="3" />
               <line x1="12" y1="21" x2="12" y2="23" />
@@ -141,7 +151,8 @@
               <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
               <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
             </svg>
-            <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
             </svg>
           </button>
@@ -250,7 +261,8 @@
                   <circle cx="11" cy="11" r="8" />
                   <line x1="21" y1="21" x2="16.65" y2="16.65" />
                 </svg>
-                <input id="attendanceSearch" type="search" placeholder="Search by student name or ID..." aria-label="Search students" />
+                <input id="attendanceSearch" type="search" placeholder="Search by student name or ID..."
+                  aria-label="Search students" />
               </div>
 
               <div class="filter-pills" role="group" aria-label="Filter by status">
@@ -296,7 +308,8 @@
                   <circle cx="11" cy="11" r="8" />
                   <line x1="21" y1="21" x2="16.65" y2="16.65" />
                 </svg>
-                <input id="directorySearch" type="search" placeholder="Search directory by name, ID, or email..." aria-label="Search student directory" />
+                <input id="directorySearch" type="search" placeholder="Search directory by name, ID, or email..."
+                  aria-label="Search student directory" />
               </div>
               <div class="toolbar-meta">
                 <span id="directoryCountLabel" class="muted-text">0 students</span>
@@ -343,7 +356,8 @@
             <div class="card-header">
               <div>
                 <h2>Cumulative Attendance Report</h2>
-                <p class="card-subtitle">Term-wide summary across all recorded dates (Late counts as 0.5 or attended per standard policy; shown separately below)</p>
+                <p class="card-subtitle">Term-wide summary across all recorded dates (Late counts as 0.5 or attended per
+                  standard policy; shown separately below)</p>
               </div>
               <div class="report-controls">
                 <label class="checkbox-inline">
@@ -378,7 +392,8 @@
   </div>
 
   <!-- Add / Edit Student Modal -->
-  <div id="studentModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
+  <div id="studentModal" class="modal-overlay hidden" role="dialog" aria-modal="true"
+    aria-labelledby="studentModalTitle">
     <div class="modal-card">
       <div class="modal-header">
         <h2 id="studentModalTitle">Add New Student</h2>
@@ -436,4 +451,8 @@
 
   <script src="app.js"></script>
 </body>
+
 </html>
+
+
+<!-- hdhgdhgdhgd -->
