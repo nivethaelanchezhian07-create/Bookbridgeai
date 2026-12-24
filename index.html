@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AttendTrack — Student Attendance Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">AttendTrack</span>
+          <span class="brand-sub">Academic Portal</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="overview" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9" rx="1" />
+            <rect x="14" y="3" width="7" height="5" rx="1" />
+            <rect x="14" y="12" width="7" height="9" rx="1" />
+            <rect x="3" y="16" width="7" height="5" rx="1" />
+          </svg>
+          <span>Overview</span>
+        </button>
+
+        <button class="nav-item" data-view="attendance" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+          <span>Mark Attendance</span>
+        </button>
+
+        <button class="nav-item" data-view="students" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>Students</span>
+        </button>
+
+        <button class="nav-item" data-view="reports" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          <span>Reports &amp; Risk</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="at-risk-card" id="sidebarRiskCard">
+          <div class="at-risk-header">
+            <span class="dot-alert"></span>
+            <span>Low Attendance Alert</span>
+          </div>
+          <p id="sidebarRiskText">Checking student thresholds...</p>
+          <button class="btn-link" type="button" id="viewAtRiskBtn">Review list &rarr;</button>
+        </div>
+
+        <button id="resetDataBtn" class="btn-ghost btn-sm full-width" type="button"
+          title="Restore initial sample dataset">
+          Reset Demo Data
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-content">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggleBtn" class="icon-btn mobile-only" type="button" aria-label="Open navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 id="pageTitle" class="page-title">Attendance Overview</h1>
+            <p id="pageSubtitle" class="page-subtitle">Daily summary and class insights</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <label class="control-group" for="classFilter">
+            <span class="sr-only">Filter by Class</span>
+            <select id="classFilter" class="select-input" aria-label="Select Class">
+              <option value="ALL">All Classes</option>
+            </select>
+          </label>
+
+          <label class="control-group" for="dateFilter">
+            <span class="sr-only">Attendance Date</span>
+            <input id="dateFilter" type="date" class="date-input" aria-label="Select Date" />
+          </label>
+
+          <button id="exportCsvBtn" class="btn-secondary" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Export CSV</span>
+          </button>
+
+          <button id="addStudentBtn" class="btn-primary" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>Add Student</span>
+          </button>
+
+          <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+            <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <main class="view-container">
+        <!-- KPI Cards (Visible on Overview & Attendance) -->
+        <section id="kpiSection" class="kpi-grid" aria-label="Key Attendance Metrics">
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Total Students</span>
+              <span class="kpi-badge neutral" id="kpiClassBadge">All Classes</span>
+            </div>
+            <div class="kpi-value" id="kpiTotalStudents">0</div>
+            <div class="kpi-foot" id="kpiTotalSub">Active roster</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Present on Date</span>
+              <span class="kpi-badge present" id="kpiPresentPct">0%</span>
+            </div>
+            <div class="kpi-value" id="kpiPresentCount">0</div>
+            <div class="kpi-foot" id="kpiPresentSub">Marked present</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Absent &amp; Late</span>
+              <span class="kpi-badge absent" id="kpiAbsentPct">0%</span>
+            </div>
+            <div class="kpi-value" id="kpiAbsentCount">0</div>
+            <div class="kpi-foot" id="kpiAbsentSub">0 absent, 0 late</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Overall Avg Rate</span>
+              <span class="kpi-badge info">Term</span>
+            </div>
+            <div class="kpi-value" id="kpiAvgRate">0%</div>
+            <div class="kpi-foot" id="kpiAvgSub">Across recorded days</div>
+          </article>
+        </section>
+
+        <!-- VIEW 1: OVERVIEW -->
+        <section id="view-overview" class="view-section active">
+          <div class="charts-grid">
+            <article class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h2>7-Day Attendance Trend</h2>
+                  <p class="card-subtitle">Daily present percentage leading up to selected date</p>
+                </div>
+                <span class="pill" id="trendRangeLabel">Last 7 Days</span>
+              </div>
+              <div id="trendChartContainer" class="svg-chart-wrap" aria-label="7-Day Attendance Trend Chart"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Status Breakdown</h2>
+                  <p class="card-subtitle" id="breakdownDateLabel">Selected date distribution</p>
+                </div>
+              </div>
+              <div class="donut-layout">
+                <div id="donutChartContainer" class="donut-wrap"></div>
+                <ul id="donutLegend" class="legend-list"></ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="overview-bottom-grid">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Class Attendance Summary</h2>
+                  <p class="card-subtitle">Average rate per class/section</p>
+                </div>
+              </div>
+              <div id="classBreakdownList" class="class-progress-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Quick Roll Call</h2>
+                  <p class="card-subtitle">Tap status to mark attendance for the selected date</p>
+                </div>
+                <button class="btn-link" type="button" id="goToMarkBtn">Full sheet &rarr;</button>
+              </div>
+              <div id="quickRollList" class="quick-roll-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 2: MARK ATTENDANCE -->
+        <section id="view-attendance" class="view-section">
+          <article class="card">
+            <div class="toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input id="attendanceSearch" type="search" placeholder="Search by student name or ID..."
+                  aria-label="Search students" />
+              </div>
+
+              <div class="filter-pills" role="group" aria-label="Filter by status">
+                <button class="filter-pill active" data-status-filter="ALL" type="button">All</button>
+                <button class="filter-pill" data-status-filter="present" type="button">Present</button>
+                <button class="filter-pill" data-status-filter="absent" type="button">Absent</button>
+                <button class="filter-pill" data-status-filter="late" type="button">Late</button>
+                <button class="filter-pill" data-status-filter="excused" type="button">Excused</button>
+                <button class="filter-pill" data-status-filter="unmarked" type="button">Unmarked</button>
+              </div>
+
+              <div class="bulk-actions">
+                <button id="markAllPresentBtn" class="btn-secondary btn-sm" type="button">Mark All Present</button>
+                <button id="markAllAbsentBtn" class="btn-secondary btn-sm" type="button">Mark All Absent</button>
+                <button id="clearDayBtn" class="btn-ghost btn-sm" type="button">Clear Day</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>ID</th>
+                    <th>Class</th>
+                    <th>Status</th>
+                    <th>Note / Remark</th>
+                    <th class="text-right">Term Rate</th>
+                  </tr>
+                </thead>
+                <tbody id="attendanceTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 3: STUDENTS DIRECTORY -->
+        <section id="view-students" class="view-section">
+          <article class="card">
+            <div class="toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input id="directorySearch" type="search" placeholder="Search directory by name, ID, or email..."
+                  aria-label="Search student directory" />
+              </div>
+              <div class="toolbar-meta">
+                <span id="directoryCountLabel" class="muted-text">0 students</span>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Roll ID</th>
+                    <th>Class</th>
+                    <th>Email</th>
+                    <th>Present / Total</th>
+                    <th>Attendance %</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="studentsTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 4: REPORTS & RISK -->
+        <section id="view-reports" class="view-section">
+          <div class="reports-summary-bar">
+            <article class="card mini-stat">
+              <span class="mini-label">At-Risk Students (&lt; 75%)</span>
+              <strong id="reportAtRiskCount" class="mini-value danger-text">0</strong>
+            </article>
+            <article class="card mini-stat">
+              <span class="mini-label">Perfect Attendance (100%)</span>
+              <strong id="reportPerfectCount" class="mini-value success-text">0</strong>
+            </article>
+            <article class="card mini-stat">
+              <span class="mini-label">Total Recorded Sessions</span>
+              <strong id="reportDaysCount" class="mini-value">0</strong>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Cumulative Attendance Report</h2>
+                <p class="card-subtitle">Term-wide summary across all recorded dates (Late counts as 0.5 or attended per
+                  standard policy; shown separately below)</p>
+              </div>
+              <div class="report-controls">
+                <label class="checkbox-inline">
+                  <input id="onlyAtRiskToggle" type="checkbox" />
+                  <span>Show only &lt; 75%</span>
+                </label>
+                <button id="exportSummaryCsvBtn" class="btn-secondary btn-sm" type="button">Export Full Summary</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Class</th>
+                    <th>Present</th>
+                    <th>Late</th>
+                    <th>Absent</th>
+                    <th>Excused</th>
+                    <th>Rate</th>
+                    <th>Standing</th>
+                  </tr>
+                </thead>
+                <tbody id="reportsTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Student Modal -->
+  <div id="studentModal" class="modal-overlay hidden" role="dialog" aria-modal="true"
+    aria-labelledby="studentModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="studentModalTitle">Add New Student</h2>
+        <button id="closeStudentModalBtn" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="studentForm" class="modal-body">
+        <input type="hidden" id="studentEditId" />
+        <div class="form-grid">
+          <label class="form-field">
+            <span>Full Name *</span>
+            <input id="studentNameInput" type="text" required placeholder="e.g. Aarav Sharma" />
+          </label>
+          <label class="form-field">
+            <span>Student ID / Roll No *</span>
+            <input id="studentRollInput" type="text" required placeholder="e.g. STU-109" />
+          </label>
+          <label class="form-field">
+            <span>Class / Section *</span>
+            <input id="studentClassInput" type="text" required list="classSuggestions" placeholder="e.g. CS-101" />
+            <datalist id="classSuggestions"></datalist>
+          </label>
+          <label class="form-field">
+            <span>Email Address</span>
+            <input id="studentEmailInput" type="email" placeholder="e.g. aarav@school.edu" />
+          </label>
+          <label class="form-field full-span">
+            <span>Guardian / Contact Phone</span>
+            <input id="studentPhoneInput" type="tel" placeholder="e.g. +1 (555) 234-5678" />
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button id="cancelStudentModalBtn" class="btn-ghost" type="button">Cancel</button>
+          <button class="btn-primary" type="submit">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Student Detail Modal -->
+  <div id="detailModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="detailModalTitle">Student Profile</h2>
+          <p id="detailModalSub" class="card-subtitle"></p>
+        </div>
+        <button id="closeDetailModalBtn" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
