@@ -394,10 +394,13 @@ $('profile').innerHTML=currentUser
 const ab=$('authBtn');if(ab)ab.textContent=currentUser?'Sign out':'Sign in';
 }
 function popup(title,content){$('modal').innerHTML='<div class="spread"><h2>'+title+'</h2>'+btn('close','Close',"$('modal').close()")+'</div>'+content;$('modal').showModal()}
-const localUsers={
+const defaultUsers={
 janani:{username:'janani',password:'reader123',name:'Janani P.',initials:'JP',role:'Reader'},
 nivetha:{username:'nivetha',password:'admin123',name:'Nivetha E.',initials:'NE',role:'Admin'}
 };
+let localUsers={...defaultUsers};
+try{const su=JSON.parse(localStorage.getItem('bb_users')||'null');if(su&&typeof su==='object')localUsers={...defaultUsers,...su}}catch{}
+function saveUsers(){try{localStorage.setItem('bb_users',JSON.stringify(localUsers))}catch{}}
 function saveProfile(e){
 e.preventDefault();
 if(!currentUser)return;
@@ -483,7 +486,28 @@ if(v==='settings')return settings();
 if(['ask','summary','translate'].includes(v)){read(data.last,v);if(innerWidth<=970)$('assistant').scrollIntoView({block:'center'});return}
 filter='All books';category='';view=v;render();window.scrollTo(0,0)
 }
+function addUserModal(){
+popup('Add User',`<form class="stack" onsubmit="saveNewUser(event)">
+  <label>Full Name<input id="nuName" required maxlength="40" placeholder="e.g. Arjun Rao"></label>
+  <label>Username<input id="nuUser" required maxlength="24" pattern="[a-zA-Z0-9_]+" placeholder="e.g. arjun"></label>
+  <label>Password<input id="nuPass" type="password" required minlength="4" placeholder="Enter password"></label>
+  <label>Role<select id="nuRole"><option value="Reader">Reader</option><option value="Admin">Admin</option></select></label>
+  <p id="nuErr" role="alert" style="color:#c0392b;margin:0"></p>
+  <button class="btn primary">Create User</button>
+</form>`);
+}
+function saveNewUser(e){
+e.preventDefault();
+const name=$('nuName').value.trim(),username=$('nuUser').value.trim().toLowerCase(),password=$('nuPass').value,uRole=$('nuRole').value;
+if(!name||!username||!password)return $('nuErr').textContent='All fields are required.';
+if(localUsers[username])return $('nuErr').textContent='Username already exists.';
+const initials=name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()||username.slice(0,2).toUpperCase();
+localUsers[username]={username,password,name,initials,role:uRole};
+saveUsers();
+$('modal').close();render();toast('User @'+username+' added');
+}
 const addBtn=`<button class="btn primary" onclick="addBook()">${I('plus',17)}Add book</button>`;
+const adminBtns=`<div class="line"><button class="btn" onclick="addUserModal()">${I('users',17)}Add user</button>${addBtn}</div>`;
 function heading(title,sub,right=''){return `<div class="spread heading"><div class="grow"><h1>${title}</h1><p>${sub}</p></div>${right}</div>`}
 function metric(icon,s,c,label,n,action){return `<button class="card metric" onclick="${action}"><span class="symbol" style="--s:${s};--c:${c}">${I(icon,23)}</span><span><small>${label}</small><b class="num">${n}</b></span></button>`}
 function stats(){return '<div class="metrics">'+metric('library','#e3f4ec','#0b7959','Total books',books().length,"go('library')")+metric('book','#e9f1ff','#3a6acd','Reading now',books().filter(b=>pct(b)>0&&!data.done.includes(b.id)).length,"go('library');filter='Reading';render()")+metric('clock','#f1ecff','#8251c2','Time this week',fmt(times[0].reduce((a,b)=>a+b)),"go('activity')")+metric('flame','#fff0de','#e57b20','Reading streak','7 days',"go('activity')")+'</div>'}
@@ -557,7 +581,7 @@ async function loadText(el){let f=el.files[0];if(!f)return;if(f.size>104857600||
 function add(e){e.preventDefault();let title=$('title').value.trim(),raw=$('content').value.trim();if(!raw||!title)return $('err').textContent='Enter a title and some text.';if(books().some(b=>b.title.toLowerCase()===title.toLowerCase()))return $('err').textContent='This title is already in your library.';data.added.unshift({title,author:$('author').value.trim()||'Unknown',id:Date.now(),topic:'Personal',pages:raw.split(/\r?\n\s*\r?\n/).map((p,i)=>['Page '+(i+1),p])});save();go('library');toast('Added to My Library')}
 function records(){
 let manage=view==='users',notes=view==='notes',arr=manage?books():notes?data.notes:data.marks.map(k=>{let [id,p]=k.split('-').map(Number);return {id,p}});
-const shown=arr.filter(a=>get(a.id));return heading(manage?'Manage Books':notes?'My Notes':'Bookmarks',manage?'Administrator view · Manage the shared demo shelf.':notes?'Revisit your thoughts and highlighted passages.':'Jump back to a saved page.',manage?addBtn:(notes&&shown.length?'<button class="btn" onclick="exportNotes()">Export (.md)</button>':''))+'<section class="card pad">'+(shown.map(a=>{const i=arr.indexOf(a),b=get(a.id);return `<div class="row listItem">${cover(b)}<button class="grow" onclick="read(${a.id},'ask',${manage?pos(b):a.p})"><b>${esc(b.title)}</b><small>${manage?esc(b.author)+' · '+b.pages.length+' pages':'Page '+(a.p+1)+' · '+esc(b.pages[a.p][0])}</small>${notes?'<p>'+esc(a.text)+'</p>':''}</button>${notes&&!a.highlight?btn('notes','Edit note','note('+i+')'):''}${manage?'<button class="btn" onclick="archive('+b.id+')">Hide</button>':btn('bin','Remove','removeItem('+i+')')}</div>`}).join('')||'<div class="empty">Open a book to save your first '+(notes?'note.':'bookmark.')+'</div>')+(manage&&data.hidden.length?'<button class="btn" onclick="data.hidden=[];save();render()">Restore hidden books ('+data.hidden.length+')</button>':'')+'</section>'}
+const shown=arr.filter(a=>get(a.id));return heading(manage?'Manage Books':notes?'My Notes':'Bookmarks',manage?'Administrator view · Manage the shared demo shelf.':notes?'Revisit your thoughts and highlighted passages.':'Jump back to a saved page.',manage?adminBtns:(notes&&shown.length?'<button class="btn" onclick="exportNotes()">Export (.md)</button>':''))+'<section class="card pad">'+(shown.map(a=>{const i=arr.indexOf(a),b=get(a.id);return `<div class="row listItem">${cover(b)}<button class="grow" onclick="read(${a.id},'ask',${manage?pos(b):a.p})"><b>${esc(b.title)}</b><small>${manage?esc(b.author)+' · '+b.pages.length+' pages':'Page '+(a.p+1)+' · '+esc(b.pages[a.p][0])}</small>${notes?'<p>'+esc(a.text)+'</p>':''}</button>${notes&&!a.highlight?btn('notes','Edit note','note('+i+')'):''}${manage?'<button class="btn" onclick="archive('+b.id+')">Hide</button>':btn('bin','Remove','removeItem('+i+')')}</div>`}).join('')||'<div class="empty">Open a book to save your first '+(notes?'note.':'bookmark.')+'</div>')+(manage&&data.hidden.length?'<button class="btn" onclick="data.hidden=[];save();render()">Restore hidden books ('+data.hidden.length+')</button>':'')+'</section>'+(manage?`<section class="card pad" style="margin-top:20px"><div class="spread" style="margin-bottom:12px"><h3 style="margin:0">Users (${Object.keys(localUsers).length})</h3><button class="btn" onclick="addUserModal()">${I('plus',15)}Add user</button></div>${Object.values(localUsers).map(u=>`<div class="row listItem">${avatarHtml(u,36)}<div class="grow"><b>${esc(u.name)}</b><small>@${esc(u.username)} · ${esc(u.role)}</small></div></div>`).join('')}</section>`:'')}
 function exportNotes(){
 const md='# BookBridge AI — Notes & Highlights\n\n'+data.notes.map(n=>{const b=get(n.id);return `## ${b?b.title:'Book'} (Page ${n.p+1})\n${n.text}\n`}).join('\n');
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download='bookbridge-notes.md';a.click();toast('Notes exported');
