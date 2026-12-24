@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Folio Room · Design Book Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f1ea;
+  --ink:#141414;
+  --mute:#86827a;
+  --line:rgba(20,20,20,.1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --out:cubic-bezier(.16,1,.3,1);
+  --bw:clamp(130px,12.8vw,230px);
+  --bh:calc(var(--bw) * 1.327);
+  --bd:calc(var(--bw) * .085);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Inter",system-ui,sans-serif;
+  user-select:none;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:80;pointer-events:none;
+  opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .34 0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+button,input{font:inherit;color:inherit;background:none;border:0;padding:0}
+button{cursor:pointer}
+
+#stage{
+  position:fixed;inset:0;z-index:10;
+  perspective:1900px;perspective-origin:50% 50%;
+  touch-action:none;
+}
+
+.bookShadow{
+  position:fixed;left:0;top:0;width:var(--bw);height:calc(var(--bh) * .16);
+  border-radius:50%;background:rgba(58,44,28,.34);
+  filter:blur(16px);pointer-events:none;z-index:5;will-change:transform,opacity;
+}
+
+.book{
+  position:fixed;left:0;top:0;width:0;height:0;
+  transform-style:preserve-3d;will-change:transform,opacity;cursor:grab;
+}
+.book:active{cursor:grabbing}
+.b3d{
+  position:relative;width:var(--bw);height:var(--bh);
+  margin-left:calc(var(--bw) / -2);margin-top:calc(var(--bh) / -2);
+  transform-style:preserve-3d;
+}
+.face{position:absolute;inset:0;backface-visibility:hidden}
+.front{
+  transform:translateZ(calc(var(--bd) / 2)) rotateY(calc(var(--open,0) * -158deg));
+  transform-origin:left center;
+  transform-style:preserve-3d;
+  border-radius:2px 5px 5px 2px;
+}
+.cv{
+  position:absolute;inset:0;border-radius:2px 5px 5px 2px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
+}
+.cv img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.cv::before{
+  content:"";position:absolute;top:0;bottom:0;left:3.2%;width:1.6%;
+  background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.18),transparent);
+  z-index:2;pointer-events:none;
+}
+.cv::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);
+  mix-blend-mode:soft-light;
+  transform:translateX(calc(var(--gx,0) * 1%));
+  z-index:3;pointer-events:none;
+}
+.inside{
+  position:absolute;inset:0;border-radius:5px 2px 2px 5px;
+  transform:rotateY(180deg);backface-visibility:hidden;
+}
+.page1{
+  position:absolute;inset:2px 3px 2px 2px;background:#fbf8f1;
+  transform:translateZ(calc(var(--bd) / 2 - 1.5px));
+  padding:calc(var(--bw) * .1);display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:inset 10px 0 18px -10px rgba(0,0,0,.22);
+  color:var(--ink);overflow:hidden;
+}
+.pCat{font-size:calc(var(--bw) * .048);text-transform:uppercase;letter-spacing:.12em;color:var(--mute);font-weight:600}
+.pTitle{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:calc(var(--bw) * .1);line-height:1.05;margin:4px 0}
+.pNote{font-size:calc(var(--bw) * .054);line-height:1.45;color:#3a3833}
+.pFoot{font-size:calc(var(--bw) * .048);color:var(--mute);border-top:1px solid var(--line);padding-top:6px}
+.back{
+  transform:rotateY(180deg) translateZ(calc(var(--bd) / 2));
+  border-radius:5px 2px 2px 5px;
+}
+.spine{
+  width:var(--bd);height:var(--bh);left:calc(var(--bd) / -2);
+  transform:rotateY(-90deg);
+  background-image:linear-gradient(90deg,rgba(255,255,255,.2),transparent 45%,rgba(0,0,0,.2));
+}
+.fore{
+  width:var(--bd);height:calc(var(--bh) - 4px);top:2px;right:calc(var(--bd) / -2);left:auto;
+  transform:rotateY(90deg);
+  background:repeating-linear-gradient(90deg,#f7f3ea 0 1px,#e5dfd3 1px 2px);
+}
+.topEdge,.botEdge{
+  width:calc(var(--bw) - 4px);height:var(--bd);left:2px;
+  background:repeating-linear-gradient(0deg,#f7f3ea 0 1px,#e5dfd3 1px 2px);
+}
+.topEdge{top:calc(var(--bd) / -2);transform:rotateX(90deg)}
+.botEdge{bottom:calc(var(--bd) / -2);top:auto;transform:rotateX(-90deg)}
+
+.topbar{
+  position:fixed;top:0;left:0;right:0;padding:18px 28px;z-index:40;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;
+  pointer-events:none;transition:opacity .35s var(--out);
+}
+.topbar>*{pointer-events:auto}
+.counter{font-size:12.5px;color:var(--mute);font-weight:500;display:flex;align-items:center;gap:12px}
+.backHome{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(251,250,246,.75);color:var(--ink);font-size:12px}
+.topCenter{display:flex;flex-direction:column;align-items:center;gap:10px}
+.wordmark{
+  font-family:"Inter Tight",sans-serif;font-weight:700;font-size:25px;
+  line-height:.86;letter-spacing:-.04em;text-align:center;
+}
+.searchWrap{position:relative;width:340px;max-width:72vw}
+.searchPill{
+  display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;
+  border-radius:999px;background:rgba(251,250,246,.86);
+  backdrop-filter:blur(12px);border:1px solid var(--line);
+}
+.searchPill input{flex:1;font-size:13px;outline:none;min-width:0}
+.searchPill kbd{font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.searchDrop{
+  position:absolute;top:44px;left:0;right:0;background:#fbfaf6;border:1px solid var(--line);
+  border-radius:16px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.12);
+  display:none;max-height:320px;overflow-y:auto;
+}
+.searchDrop.open{display:block}
+.sItem{
+  display:flex;align-items:center;gap:10px;width:100%;padding:7px 9px;border-radius:10px;text-align:left;
+}
+.sItem:hover,.sItem.sel{background:rgba(20,20,20,.06)}
+.sItem img{width:28px;height:38px;object-fit:cover;border-radius:3px}
+.sItem mark{background:#ffe066;color:inherit;border-radius:2px;padding:0 2px}
+.topRight{display:flex;justify-content:flex-end;position:relative}
+.shelfPill{
+  display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;
+  border-radius:999px;background:#fbfaf6;border:1px solid var(--line);
+  font-size:13px;font-weight:500;transition:transform .25s var(--spring);
+}
+.shelfPill.bump{transform:scale(1.1)}
+.shelfBadge{background:var(--ink);color:#fff;border-radius:999px;padding:1px 7px;font-size:11px}
+.shelfDrop{
+  position:absolute;top:46px;right:0;width:270px;background:#fbfaf6;border:1px solid var(--line);
+  border-radius:16px;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.12);display:none;
+}
+.shelfDrop.open{display:block}
+.shelfItem{display:flex;align-items:center;gap:10px;width:100%;padding:6px;border-radius:10px;text-align:left}
+.shelfItem:hover{background:rgba(20,20,20,.06)}
+.shelfItem img{width:30px;height:40px;object-fit:cover;border-radius:3px}
+
+.heroCopy{
+  position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+  text-align:center;z-index:25;max-width:680px;width:90vw;
+  transition:transform .7s var(--out),opacity .45s var(--out);
+  pointer-events:none;
+}
+.heroCopy>*{pointer-events:auto}
+body.grid .heroCopy{transform:translate(-50%,calc(-50% - 21vh)) scale(.56)}
+body.focus .heroCopy,body.focus .topbar,body.focus .corners{opacity:0;pointer-events:none}
+.hMask{overflow:hidden}
+.headline{
+  font-family:"Inter Tight",sans-serif;font-weight:500;
+  font-size:clamp(40px,5.6vw,92px);letter-spacing:-.045em;line-height:1.02;margin:0;
+}
+.hLine{display:block;animation:rise .85s var(--out) both}
+.hLine:nth-child(2){animation-delay:.12s}
+@keyframes rise{from{transform:translateY(110%)}to{transform:translateY(0)}}
+.miniBook{
+  display:inline-grid;place-items:center;vertical-align:middle;
+  width:.62em;height:.84em;margin:0 .08em;border-radius:3px;
+  transform:rotate(-9deg);transform-style:preserve-3d;
+  transition:transform .3s var(--spring);overflow:hidden;
+  box-shadow:0 8px 18px rgba(0,0,0,.18);
+}
+.miniBook:hover{transform:rotate(-9deg) scale(1.12)}
+.miniBook img{width:100%;height:100%;object-fit:cover;display:block}
+.subline{margin:16px auto 22px;color:var(--mute);font-size:15.5px;max-width:42ch}
+.cta{
+  display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;
+  border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:500;
+}
+.cta svg{transition:transform .25s var(--out)}
+.cta:hover svg{transform:rotate(-45deg)}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{
+  padding:7px 14px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(251,250,246,.75);font-size:12.5px;font-weight:500;
+  transition:background .2s,color .2s;
+}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.corners{transition:opacity .35s var(--out)}
+.hints{position:fixed;left:28px;bottom:22px;z-index:30;font-size:12px;color:var(--mute)}
+.layoutSwitch{
+  position:fixed;right:28px;bottom:18px;z-index:30;
+  display:inline-flex;padding:3px;border-radius:999px;
+  background:rgba(251,250,246,.86);border:1px solid var(--line);
+}
+.layoutSwitch button{padding:6px 14px;border-radius:999px;font-size:12px;font-weight:500}
+.layoutSwitch button.on{background:var(--ink);color:#fff}
+
+.tooltip{
+  position:fixed;left:0;top:0;z-index:60;pointer-events:none;
+  background:var(--ink);color:#fff;padding:7px 13px;border-radius:999px;
+  font-size:12px;white-space:nowrap;opacity:0;transform:translate(14px,14px);
+  transition:opacity .15s;
+}
+.tooltip.show{opacity:1}
+
+.focusPanel{
+  position:fixed;left:57%;top:50%;transform:translateY(-50%);
+  width:min(440px,38vw);z-index:50;pointer-events:none;opacity:0;
+}
+body.focus .focusPanel{pointer-events:auto;opacity:1}
+.focusPanel .fStag{opacity:0;transform:translateY(14px);transition:opacity .5s var(--out),transform .5s var(--out)}
+body.focus .focusPanel .fStag{opacity:1;transform:translateY(0)}
+body.focus .focusPanel .fStag:nth-child(1){transition-delay:.08s}
+body.focus .focusPanel .fStag:nth-child(2){transition-delay:.14s}
+body.focus .focusPanel .fStag:nth-child(3){transition-delay:.20s}
+body.focus .focusPanel .fStag:nth-child(4){transition-delay:.26s}
+body.focus .focusPanel .fStag:nth-child(5){transition-delay:.32s}
+body.focus .focusPanel .fStag:nth-child(6){transition-delay:.38s}
+.fCat{font-size:11.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--mute);font-weight:600}
+.fTitle{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:clamp(34px,4vw,62px);line-height:1.02;letter-spacing:-.03em;margin:8px 0 6px}
+.fAuthor{font-size:16px;color:var(--mute);margin-bottom:18px}
+.fMeta{
+  display:flex;justify-content:space-between;padding:12px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  font-size:12.5px;margin-bottom:18px;
+}
+.fNote{font-size:15px;line-height:1.6;color:#2c2a26;margin:0 0 22px}
+.fBtns{display:flex;gap:10px;flex-wrap:wrap}
+.fBtn{height:42px;padding:0 20px;border-radius:999px;font-size:13.5px;font-weight:500}
+.fBtn.pri{background:var(--ink);color:#fff}
+.fBtn.out{border:1px solid var(--line);background:#fbfaf6}
+.fBtn.saved{background:#15803d;color:#fff;border-color:#15803d}
+
+.fClose{
+  position:fixed;left:28px;top:24px;z-index:55;width:40px;height:40px;
+  border-radius:50%;background:var(--ink);color:#fff;display:none;place-items:center;
+}
+.fNav{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
+  z-index:55;display:none;gap:10px;
+}
+.fNav button{
+  width:42px;height:42px;border-radius:50%;background:#fbfaf6;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:16px;
+}
+body.focus .fClose,body.focus .fNav{display:grid}
+body.focus .fNav{display:flex}
+
+.flyClone{
+  position:fixed;z-index:90;pointer-events:none;border-radius:4px;overflow:hidden;
+}
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:8px 18px;border-radius:999px;
+  font-size:12.5px;z-index:95;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s var(--out);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:759px){
+  :root{--bw:min(30vw,140px)}
+  .counter,.hints{display:none}
+  .topbar{grid-template-columns:1fr auto;padding:14px 16px}
+  .topCenter{grid-column:1/-1;order:2}
+  .headline{font-size:10.2vw}
+  .layoutSwitch{left:50%;right:auto;transform:translateX(-50%)}
+  .focusPanel{left:20px;right:20px;top:auto;bottom:76px;transform:none;width:auto}
+  .fNote{display:none}
+}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<header class="topbar">
+  <div class="counter">
+    <a href="BookBridge-AI.html" class="backHome">← BookBridge</a>
+    <span>2,400 books · 186 curators</span>
+  </div>
+  <div class="topCenter">
+    <div class="wordmark">Folio<br>Room</div>
+    <div class="searchWrap">
+      <div class="searchPill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" placeholder="Search 2,400 design books" autocomplete="off">
+        <kbd>/</kbd>
+      </div>
+      <div class="searchDrop" id="searchDrop"></div>
+    </div>
+  </div>
+  <div class="topRight">
+    <button class="shelfPill" id="shelfPill">My Shelf <span class="shelfBadge" id="shelfCount">0</span></button>
+    <div class="shelfDrop" id="shelfDrop"></div>
+  </div>
+</header>
+
+<section class="heroCopy" id="heroCopy">
+  <h1 class="headline">
+    <span class="hMask"><span class="hLine">One Shelf for</span></span>
+    <span class="hMask"><span class="hLine">Every <button class="miniBook" id="miniBook" title="Shuffle shelf"></button> Curious Mind.</span></span>
+  </h1>
+  <p class="subline">A digital library of design books for curious creatives.</p>
+  <button class="cta" id="ctaBtn">
+    <span id="ctaText">View Collections</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+  </button>
+  <div class="chips" id="chips"></div>
+</section>
+
+<div class="corners">
+  <div class="hints">Drag to throw · Scroll to spin · Click to open</div>
+  <div class="layoutSwitch">
+    <button class="on" id="swOrbit">Orbit</button>
+    <button id="swGrid">Grid</button>
+  </div>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<button class="fClose" id="fClose" aria-label="Close">✕</button>
+<div class="focusPanel" id="focusPanel">
+  <div class="fCat fStag" id="fCat"></div>
+  <h2 class="fTitle fStag" id="fTitle"></h2>
+  <div class="fAuthor fStag" id="fAuthor"></div>
+  <div class="fMeta fStag" id="fMeta"></div>
+  <p class="fNote fStag" id="fNote"></p>
+  <div class="fBtns fStag">
+    <button class="fBtn pri" id="fRead">Read sample</button>
+    <button class="fBtn out" id="fShelf">Add to shelf</button>
+  </div>
+</div>
+<div class="fNav">
+  <button id="fPrev" aria-label="Previous book">←</button>
+  <button id="fNext" aria-label="Next book">→</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+
+const imgUrl=(id,w=900)=>`https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(`https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_${id}.png`)}&w=${w}&q=85`;
+
+const BOOKS=[
+  {id:'20261121_033327_214ed3f3-b77e-440f-aba1-a8f6bfef39e1',title:'GRID',author:'Ines Vahl',cat:'Layout',pages:248,year:2023,score:4.9,c:'#ecebe6',s:'#cfccc4',e:'#1a1a1a',tilt:-16,note:'The modular grid explained without dogma: 60 real layouts rebuilt column by column, from timetables to museum walls.'},
+  {id:'20261121_033326_84bf819c-5088-4118-894d-254c41530560',title:'LOUD',author:'Marco Teller',cat:'Posters',pages:192,year:2024,score:4.7,c:'#f26b1d',s:'#c9520f',e:'#141414',tilt:12,note:'Posters that refuse to whisper. A field guide to scale, contrast and the courage to crop.'},
+  {id:'20261121_033326_08a6f155-e502-4d1d-95a6-60b7769e8b67',title:'Rules of Marks',author:'Juno Okafor',cat:'Branding',pages:212,year:2024,score:4.8,c:'#efe6d4',s:'#1f4fd6',e:'#f26b1d',tilt:-8,note:'How a circle becomes a company. Logos, symbols and the quiet grammar that makes a mark feel inevitable.'},
+  {id:'20261121_033326_c5a053e3-7715-4568-9125-10dbe94553a2',title:'Shaping Identity',author:'Elena Marsh',cat:'Branding',pages:304,year:2022,score:4.9,c:'#1f4a3a',s:'#163629',e:'#efe6d4',tilt:15,note:'Identity systems as places people want to belong to — with case files from twelve studios.'},
+  {id:'20261121_033326_55f0fe07-e4ee-4593-9f95-048d16d00ff6',title:'Make it Matter',author:'Theo Brandt',cat:'Typography',pages:176,year:2025,score:4.6,c:'#c9b8ee',s:'#a995d8',e:'#f7d23e',tilt:-13,note:'Short essays on type that does a job: signage, protest, packaging and the kindness of legibility.'},
+  {id:'20261121_033326_6b08a110-3b3e-4ec5-bc4b-c74529c150d5',title:'Type Weather',author:'Ada Kowal',cat:'Typography',pages:228,year:2024,score:4.8,c:'#1d4fd6',s:'#153ba3',e:'#f4f1ea',tilt:9,note:'Why some letters feel cold and others warm. A mood atlas of 400 typefaces, sorted by climate.'},
+  {id:'20261121_033327_682c9cb0-53ec-4295-be49-f580b5c227df',title:'Small Ideas, Big Change',author:'Rui Sato',cat:'Posters',pages:160,year:2023,score:4.5,c:'#f0491f',s:'#c23612',e:'#141414',tilt:-18,note:'One idea per page. A pocket manifesto for designers who want to move people, not pixels.'},
+  {id:'20261121_033326_a0acd858-b948-4dfc-ab4e-1c231920b1d3',title:'Quiet Systems',author:'Noor Haddad',cat:'Layout',pages:196,year:2022,score:4.7,c:'#b9b7b2',s:'#8f8d88',e:'#141414',tilt:11,note:'Restraint as a method. Whitespace, rhythm and the systems behind calm interfaces and books.'},
+  {id:'20261121_033349_28c091d1-780b-4588-a455-5005f6e8cf61',title:'Colour Is a Verb',author:'Lena Fosse',cat:'Posters',pages:184,year:2025,score:4.6,c:'#ec3d8c',s:'#bf2a6c',e:'#ffe066',tilt:-6,note:'Colour as action: 120 palettes that change how a room, a page or a brand behaves.'},
+  {id:'20261121_033349_daee32f0-2cba-4282-9a73-3a9867931dba',title:'Letters in Motion',author:'Kai Mendez',cat:'Typography',pages:220,year:2025,score:4.8,c:'#121212',s:'#000000',e:'#d7ff3a',tilt:17,note:'The kinetic type handbook: timing, easing and how to make words move without losing their meaning.'},
+  {id:'20261121_033349_da8b7941-c1f0-47e8-b671-f0e1c4059711',title:'The Honest Page',author:'Clara Weiss',cat:'Layout',pages:264,year:2021,score:4.9,c:'#f4f0e6',s:'#d8d2c3',e:'#d62b20',tilt:-12,note:'Editorial layout without tricks — hierarchy, measure and the respect a reader deserves.'},
+  {id:'20261121_033348_9e021045-5de0-46f4-bc5d-c9dda64062c3',title:'Signal & Noise',author:'Omar Reyes',cat:'Branding',pages:236,year:2024,score:4.7,c:'#f5e72d',s:'#d6c61b',e:'#141414',tilt:7,note:'Branding in a crowded world: how distinct brands cut through without shouting louder.'}
+].map((b,i)=>({...b,i,seed:Math.sin(i*91.7)*.5+.5,depth:.6+(Math.sin(i*91.7)*.5+.5)*.8}));
+
+const stage=document.getElementById('stage');
+const toastEl=document.getElementById('toast');
+let toastTimer=null;
+function showToast(msg){
+  toastEl.textContent=msg;toastEl.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2000);
+}
+
+const states=BOOKS.map(b=>{
+  const sh=document.createElement('div');
+  sh.className='bookShadow';
+  stage.appendChild(sh);
+
+  const el=document.createElement('div');
+  el.className='book';
+  el.innerHTML=`<div class="b3d">
+    <div class="face front">
+      <div class="cv" style="background:${b.c}"><img src="${imgUrl(b.id,900)}" alt="${b.title}"></div>
+      <div class="inside" style="background:${b.e}"></div>
+    </div>
+    <div class="face page1">
+      <div><div class="pCat">${b.cat}</div><div class="pTitle">${b.title}</div><div class="pNote">${b.note}</div></div>
+      <div class="pFoot">${b.author} · ${b.year}</div>
+    </div>
+    <div class="face back" style="background:${b.s}"></div>
+    <div class="face spine" style="background-color:${b.s}"></div>
+    <div class="face fore"></div>
+    <div class="face topEdge"></div>
+    <div class="face botEdge"></div>
+  </div>`;
+  stage.appendChild(el);
+
+  return {
+    b,el,sh,
+    released:false,hovered:false,
+    p:{x:innerWidth/2,y:innerHeight/2,z:0,rx:0,ry:0,rz:b.tilt,s:.15,o:0,open:0},
+    v:{x:0,y:0,z:0,rx:0,ry:0,rz:0,s:0,o:0,open:0}
+  };
+});
+
+setTimeout(()=>states.forEach((st,i)=>setTimeout(()=>{st.released=true},i*70)),250);
+
+let layout='orbit',filterCat='',searchQ='',focusIdx=-1,sampleOpen=false;
+const savedIds=[];
+let phase=0,phaseV=0,mx=.5,my=.5,px=innerWidth/2,py=innerHeight/2;
+let dragSt=null,dragMoved=false,dragOffX=0,dragOffY=0,lastPx=0,lastPy=0,vx=0,vy=0;
+let spinning=false,spinX=0;
+
+const chipsEl=document.getElementById('chips');
+['Typography','Branding','Posters','Layout'].forEach(cat=>{
+  const btn=document.createElement('button');
+  btn.className='chip';btn.textContent=cat+' 3';
+  btn.onclick=()=>{
+    filterCat=filterCat===cat?'':cat;
+    [...chipsEl.children].forEach(c=>c.classList.toggle('on',c.textContent.startsWith(filterCat)&&filterCat!==''));
+  };
+  chipsEl.appendChild(btn);
+});
+
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function isActive(b){
+  if(filterCat&&b.cat!==filterCat)return false;
+  if(searchQ){
+    const q=norm(searchQ);
+    return norm(b.title).includes(q)||norm(b.author).includes(q)||norm(b.cat).includes(q);
+  }
+  return true;
+}
+
+const searchInput=document.getElementById('searchInput');
+const searchDrop=document.getElementById('searchDrop');
+let selIdx=-1;
+function renderSearch(){
+  const q=norm(searchInput.value.trim());
+  searchQ=searchInput.value.trim();
+  if(!q){searchDrop.classList.remove('open');return}
+  const hits=BOOKS.filter(b=>norm(b.title).includes(q)||norm(b.author).includes(q)||norm(b.cat).includes(q));
+  selIdx=hits.length?0:-1;
+  searchDrop.innerHTML=hits.length
+    ?hits.map((b,idx)=>`<button class="sItem${idx===0?' sel':''}" data-i="${b.i}"><img src="${imgUrl(b.id,120)}" alt=""><div><b>${b.title}</b><br><small style="color:var(--mute)">${b.author} · ${b.cat}</small></div></button>`).join('')
+    :`<div style="padding:12px;font-size:13px;color:var(--mute)">No books match "${searchInput.value}"</div>`;
+  searchDrop.classList.add('open');
+  searchDrop.querySelectorAll('.sItem').forEach(el=>el.onclick=()=>{openFocus(+el.dataset.i);searchDrop.classList.remove('open')});
+}
+searchInput.addEventListener('input',renderSearch);
+searchInput.addEventListener('keydown',e=>{
+  const items=searchDrop.querySelectorAll('.sItem');
+  if(!items.length)return;
+  if(e.key==='ArrowDown'){e.preventDefault();selIdx=(selIdx+1)%items.length}
+  else if(e.key==='ArrowUp'){e.preventDefault();selIdx=(selIdx-1+items.length)%items.length}
+  else if(e.key==='Enter'&&selIdx>=0){e.preventDefault();items[selIdx].click()}
+  items.forEach((el,i)=>el.classList.toggle('sel',i===selIdx));
+});
+
+const miniBook=document.getElementById('miniBook');
+let miniIdx=0;
+function setMini(){miniBook.innerHTML=`<img src="${imgUrl(BOOKS[miniIdx].id,160)}" alt="">`}
+setMini();
+setInterval(()=>{
+  miniIdx=(miniIdx+1)%BOOKS.length;
+  miniBook.style.transform='rotate(-9deg) rotateY(90deg)';
+  setTimeout(()=>{setMini();miniBook.style.transform='rotate(-9deg) rotateY(0deg)'},150);
+},2600);
+miniBook.onclick=()=>{
+  states.forEach(st=>{
+    st.b.tilt=(Math.random()-.5)*34;
+    st.v.rz+=(Math.random()-.5)*320;
+    st.v.z+=160;
+  });
+  showToast('Shelf shuffled');
+};
+
+function setLayout(next){
+  layout=next;
+  document.body.classList.toggle('grid',layout==='grid');
+  document.getElementById('swOrbit').classList.toggle('on',layout==='orbit');
+  document.getElementById('swGrid').classList.toggle('on',layout==='grid');
+  document.getElementById('ctaText').textContent=layout==='grid'?'Back to Orbit':'View Collections';
+  states.forEach(st=>{st.v.rz+=(Math.random()-.5)*180;st.v.z+=120});
+}
+document.getElementById('ctaBtn').onclick=()=>setLayout(layout==='orbit'?'grid':'orbit');
+document.getElementById('swOrbit').onclick=()=>setLayout('orbit');
+document.getElementById('swGrid').onclick=()=>setLayout('grid');
+
+function openFocus(idx){
+  focusIdx=idx;sampleOpen=false;
+  document.body.classList.add('focus');
+  const b=BOOKS[idx];
+  document.getElementById('fCat').textContent=`${b.cat} · ${b.year}`;
+  document.getElementById('fTitle').textContent=b.title;
+  document.getElementById('fAuthor').textContent=`by ${b.author}`;
+  document.getElementById('fMeta').innerHTML=`<span>${b.pages} pages</span><span>First Edition</span><span>★ ${b.score}</span>`;
+  document.getElementById('fNote').textContent=b.note;
+  const sb=document.getElementById('fShelf');
+  const saved=savedIds.includes(idx);
+  sb.textContent=saved?'On your shelf ✓':'Add to shelf';
+  sb.className='fBtn '+(saved?'saved':'out');
+  setTimeout(()=>{if(focusIdx===idx)sampleOpen=true},650);
+}
+function closeFocus(){focusIdx=-1;sampleOpen=false;document.body.classList.remove('focus')}
+document.getElementById('fClose').onclick=closeFocus;
+document.getElementById('fRead').onclick=()=>{sampleOpen=!sampleOpen};
+document.getElementById('fPrev').onclick=()=>openFocus((focusIdx-1+BOOKS.length)%BOOKS.length);
+document.getElementById('fNext').onclick=()=>openFocus((focusIdx+1)%BOOKS.length);
+
+document.getElementById('fShelf').onclick=()=>{
+  if(focusIdx<0||savedIds.includes(focusIdx))return;
+  savedIds.push(focusIdx);
+  const b=BOOKS[focusIdx];
+  const sb=document.getElementById('fShelf');
+  sb.textContent='On your shelf ✓';sb.className='fBtn saved';
+
+  const pill=document.getElementById('shelfPill');
+  const pr=pill.getBoundingClientRect();
+  const clone=document.createElement('div');
+  clone.className='flyClone';
+  clone.innerHTML=`<img src="${imgUrl(b.id,300)}" style="width:90px;height:120px;object-fit:cover">`;
+  clone.style.left=(innerWidth*.4)+'px';clone.style.top=(innerHeight*.4)+'px';
+  document.body.appendChild(clone);
+  clone.animate([
+    {transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1},
+    {transform:`translate(${(pr.left-innerWidth*.4)*.5}px,-120px) scale(.5) rotate(180deg)`,opacity:1},
+    {transform:`translate(${pr.left-innerWidth*.4}px,${pr.top-innerHeight*.4}px) scale(.08) rotate(360deg)`,opacity:.2}
+  ],{duration:900,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=()=>{
+    clone.remove();
+    document.getElementById('shelfCount').textContent=savedIds.length;
+    pill.classList.add('bump');setTimeout(()=>pill.classList.remove('bump'),260);
+    renderShelfDrop();
+  };
+};
+
+function renderShelfDrop(){
+  const d=document.getElementById('shelfDrop');
+  d.innerHTML=savedIds.length
+    ?savedIds.map(id=>{const b=BOOKS[id];return `<button class="shelfItem" data-i="${id}"><img src="${imgUrl(b.id,200)}" alt=""><div><b>${b.title}</b><br><small style="color:var(--mute)">${b.author}</small></div></button>`}).join('')
+    :'<div style="padding:10px;font-size:12.5px;color:var(--mute)">Your shelf is empty.</div>';
+  d.querySelectorAll('.shelfItem').forEach(el=>el.onclick=()=>{openFocus(+el.dataset.i);d.classList.remove('open')});
+}
+renderShelfDrop();
+document.getElementById('shelfPill').onclick=()=>document.getElementById('shelfDrop').classList.toggle('open');
+
+const tooltip=document.getElementById('tooltip');
+states.forEach(st=>{
+  st.el.addEventListener('pointerenter',()=>{
+    st.hovered=true;
+    if(focusIdx<0){tooltip.textContent=`${st.b.title} — ${st.b.author}`;tooltip.classList.add('show')}
+  });
+  st.el.addEventListener('pointerleave',()=>{st.hovered=false;tooltip.classList.remove('show')});
+  st.el.addEventListener('pointerdown',e=>{
+    if(focusIdx>=0)return;
+    e.stopPropagation();
+    dragSt=st;dragMoved=false;
+    dragOffX=e.clientX-st.p.x;dragOffY=e.clientY-st.p.y;
+    lastPx=e.clientX;lastPy=e.clientY;vx=0;vy=0;
+  });
+});
+
+stage.addEventListener('pointerdown',e=>{
+  if(focusIdx>=0){closeFocus();return}
+  spinning=true;spinX=e.clientX;
+});
+addEventListener('pointermove',e=>{
+  px=e.clientX;py=e.clientY;
+  mx=px/innerWidth;my=py/innerHeight;
+  tooltip.style.left=px+'px';tooltip.style.top=py+'px';
+  if(dragSt){
+    if(Math.hypot(px-lastPx,py-lastPy)>6)dragMoved=true;
+    vx=px-lastPx;vy=py-lastPy;lastPx=px;lastPy=py;
+  }else if(spinning){
+    phaseV+=(px-spinX)*0.0005;spinX=px;
+  }
+});
+addEventListener('pointerup',()=>{
+  if(dragSt){
+    if(!dragMoved){openFocus(dragSt.b.i)}
+    else{
+      dragSt.v.x=vx*60;dragSt.v.y=vy*60;
+      const msgs=['Nice throw.','It always comes back.','Gravity: optional.'];
+      showToast(msgs[Math.floor(Math.random()*msgs.length)]);
+    }
+    dragSt=null;
+  }
+  spinning=false;
+});
+addEventListener('wheel',e=>{
+  if(focusIdx<0&&layout==='orbit')phaseV+=e.deltaY*0.00009;
+},{passive:true});
+addEventListener('keydown',e=>{
+  if(e.key==='/'&&document.activeElement!==searchInput){e.preventDefault();searchInput.focus()}
+  if(e.key==='Escape'){closeFocus();searchDrop.classList.remove('open');document.getElementById('shelfDrop').classList.remove('open')}
+  if(focusIdx>=0&&e.key==='ArrowLeft')openFocus((focusIdx-1+BOOKS.length)%BOOKS.length);
+  if(focusIdx>=0&&e.key==='ArrowRight')openFocus((focusIdx+1)%BOOKS.length);
+});
+
+let ringPts=[];
+function buildRing(){
+  const W=innerWidth,H=innerHeight,mob=W<760;
+  const rx=mob?W*0.5:W*0.42,ry=mob?H*0.42:H*0.43;
+  const pts=[],N=720;let total=0;
+  for(let i=0;i<=N;i++){
+    const a=(i/N)*Math.PI*2;
+    const cx=Math.sign(Math.cos(a))*Math.pow(Math.abs(Math.cos(a)),0.5)*rx;
+    const cy=Math.sign(Math.sin(a))*Math.pow(Math.abs(Math.sin(a)),0.5)*ry;
+    if(i>0)total+=Math.hypot(cx-pts[i-1].x,cy-pts[i-1].y);
+    pts.push({x:cx,y:cy,len:total});
+  }
+  ringPts=pts.map(p=>({x:W/2+p.x,y:H*0.53+p.y,t:p.len/total}));
+}
+buildRing();
+addEventListener('resize',buildRing);
+
+function sampleRing(u){
+  u=((u%1)+1)%1;
+  let lo=0,hi=ringPts.length-1;
+  while(lo<hi){const mid=(lo+hi)>>1;if(ringPts[mid].t<u)lo=mid+1;else hi=mid}
+  return ringPts[lo]||ringPts[0];
+}
+
+const STIFF={x:120,y:120,z:140,rx:160,ry:160,rz:120,s:170,o:90,open:110};
+const DAMP={x:17,y:17,z:20,rx:18,ry:18,rz:15,s:21,o:19,open:20};
+const KEYS=['x','y','z','rx','ry','rz','s','o','open'];
+
+let lastT=performance.now();
+function loop(now){
+  const dt=Math.min(0.033,(now-lastT)/1000);
+  lastT=now;
+  const tSec=now/1000;
+
+  phase+=0.035*dt+phaseV;
+  phaseV*=0.93;
+
+  const W=innerWidth,H=innerHeight,mob=W<760;
+  const BW=mob?Math.min(W*0.3,140):Math.min(Math.max(130,W*0.128),230);
+  const BH=BW*1.327;
+  const activeList=states.filter(st=>isActive(st.b));
+
+  states.forEach(st=>{
+    const idx=st.b.i;
+    let tx=W/2,ty=H/2,tz=0,trx=0,try_=0,trz=st.b.tilt,ts=1,to=1,topen=0;
+
+    if(!st.released){
+      ts=0.15;to=0;
+    }else if(focusIdx>=0){
+      if(idx===focusIdx){
+        ts=Math.min(1.6,(H*0.56)/BH);
+        tx=mob?W/2:Math.max(BW*ts*1.5+30,W*0.53-(BW*ts)/2-24);
+        ty=mob?H*0.34:H*0.5;
+        tz=120;trz=0;try_=-12+(mx-.5)*6;trx=(my-.5)*-4;
+        topen=sampleOpen?0.92:0;
+      }else{
+        const ang=Math.atan2(st.p.y-H/2,st.p.x-W/2);
+        tx=W/2+Math.cos(ang)*W*0.62;ty=H/2+Math.sin(ang)*H*0.62;to=0;
+      }
+    }else if(!isActive(st.b)){
+      tx=st.p.x;ty=H+BH*1.2;trz=st.b.tilt*2;to=0;
+    }else if(layout==='grid'){
+      const cols=mob?3:6,pos=activeList.indexOf(st);
+      const col=pos%cols,row=Math.floor(pos/cols);
+      const gScale=Math.min(0.78,(H*0.24)/BH);
+      const gx=(col-(cols-1)/2)*(BW*gScale+24);
+      const gy=(row-0.5)*(BH*gScale+24);
+      tx=W/2+gx+(mx-.5)*-18*st.b.depth;
+      ty=H*0.66+gy+(my-.5)*-12*st.b.depth;
+      ts=gScale;trz=0;
+      trx=(my-.5)*-16;try_=(mx-.5)*22;
+    }else{
+      const k=activeList.indexOf(st),n=Math.max(1,activeList.length);
+      const pt=sampleRing(phase/(Math.PI*2)+k/n);
+      tx=pt.x+(mx-.5)*-38*st.b.depth;
+      ty=pt.y+(my-.5)*-26*st.b.depth+Math.sin(tSec*0.7+idx*1.7)*5;
+      if(Math.abs(tx-W/2)<W*0.2){
+        const kTop=1-Math.abs(tx-W/2)/(W*0.2);
+        ty-=kTop*(H*0.17+BH*0.35);
+        ts*=1-0.25*kTop;
+      }
+      const dist=Math.hypot(px-tx,py-ty);
+      if(dist<BW*1.25&&dist>1){
+        const push=(1-dist/(BW*1.25))*BW*0.35;
+        tx-=(px-tx)/dist*push;ty-=(py-ty)/dist*push;
+      }
+      trx=(my-.5)*-16;try_=(mx-.5)*22;
+      trz=st.b.tilt+Math.sin(tSec*0.5+idx)*2.5;
+    }
+
+    if(st.hovered&&focusIdx<0&&isActive(st.b)){
+      tz=70;ts*=1.07;trz*=0.45;topen=0.06;
+    }
+
+    if(dragSt===st){
+      st.p.x=px-dragOffX;st.p.y=py-dragOffY;st.p.z=110;st.p.s=1.1;
+      st.p.rz=st.b.tilt+vx*2.2;st.p.ry=vx*3;st.p.rx=-vy*3;
+    }else{
+      const targets={x:tx,y:ty,z:tz,rx:trx,ry:try_,rz:trz,s:ts,o:to,open:topen};
+      const subDt=dt/4;
+      for(let step=0;step<4;step++){
+        for(const k of KEYS){
+          const f=(targets[k]-st.p[k])*STIFF[k]-st.v[k]*DAMP[k];
+          st.v[k]+=f*subDt;
+          st.p[k]+=st.v[k]*subDt;
+        }
+      }
+    }
+
+    st.el.style.transform=`translate3d(${st.p.x}px,${st.p.y}px,${st.p.z}px) rotateZ(${st.p.rz}deg) rotateX(${st.p.rx}deg) rotateY(${st.p.ry}deg) scale(${st.p.s})`;
+    st.el.style.opacity=Math.max(0,Math.min(1,st.p.o));
+    st.el.style.zIndex=Math.round(1000+st.p.z);
+    st.el.style.setProperty('--open',st.p.open.toFixed(3));
+    st.el.style.setProperty('--gx',(st.p.ry*1.2).toFixed(1));
+
+    st.sh.style.transform=`translate3d(${st.p.x-BW/2}px,${st.p.y+BH*0.48+st.p.z*0.18}px,0) scale(${st.p.s*(1+st.p.z*0.002)})`;
+    st.sh.style.opacity=Math.max(0,st.p.o*(1-st.p.z/260)*0.7);
+  });
+
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

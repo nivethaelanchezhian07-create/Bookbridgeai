@@ -1,0 +1,535 @@
+RAG KNOWLEDGE BASE: TECHNOLOGY QUESTIONS & ANSWERS
+Total: 100 question-answer pairs | 10 topics | 10 Q&A per topic
+Purpose: Retrieval-Augmented Generation (RAG), book/library question answering, semantic search, and study assistance.
+Use: Split each record into a separate chunk if needed. Keep the Topic, Question, and Answer fields together.
+Note: Answers are concise introductory explanations. Verify fast-changing technical details before using them as authoritative references.
+
+==============================================================================
+TOPIC: Computer Science
+==============================================================================
+ID: 001
+Topic: Computer Science
+Question: What is computer science?
+Answer: Computer science is the study of computation, algorithms, data, and the design of computer systems. It includes software, hardware, programming languages, databases, networks, and theory.
+
+ID: 002
+Topic: Computer Science
+Question: What is an algorithm?
+Answer: An algorithm is a finite, ordered set of clear steps used to solve a problem or perform a task. A good algorithm should be correct and should use resources such as time and memory efficiently.
+
+ID: 003
+Topic: Computer Science
+Question: What is a data structure?
+Answer: A data structure is a way of organizing and storing data so that it can be accessed and modified efficiently. Examples include arrays, linked lists, stacks, queues, trees, graphs, and hash tables.
+
+ID: 004
+Topic: Computer Science
+Question: What is the difference between a compiler and an interpreter?
+Answer: A compiler translates a program into another form, often machine code, before execution. An interpreter executes program instructions through a runtime process, often without producing a separate native executable.
+
+ID: 005
+Topic: Computer Science
+Question: What is an operating system?
+Answer: An operating system is system software that manages computer hardware and provides services for applications. It handles tasks such as process scheduling, memory management, file management, and device control.
+
+ID: 006
+Topic: Computer Science
+Question: What is a database?
+Answer: A database is an organized collection of data that can be stored, searched, updated, and managed. Database management systems provide controlled ways to define, query, secure, and maintain that data.
+
+ID: 007
+Topic: Computer Science
+Question: What is the difference between RAM and ROM?
+Answer: RAM is working memory that usually loses its contents when power is removed. ROM is non-volatile memory used to store data or instructions that must persist, although modern ROM-like storage can sometimes be updated.
+
+ID: 008
+Topic: Computer Science
+Question: What is a computer network?
+Answer: A computer network is a group of connected devices that exchange data and share resources using communication protocols. Networks can be local, wide-area, wired, or wireless.
+
+ID: 009
+Topic: Computer Science
+Question: What is an API?
+Answer: An application programming interface is a defined way for software components to communicate. It specifies available operations, inputs, outputs, and rules for using a service or library.
+
+ID: 010
+Topic: Computer Science
+Question: What is cybersecurity?
+Answer: Cybersecurity is the practice of protecting systems, networks, applications, and data from unauthorized access, disruption, damage, or theft. It uses measures such as authentication, encryption, updates, monitoring, and backups.
+
+==============================================================================
+TOPIC: Artificial Intelligence (AI)
+==============================================================================
+ID: 011
+Topic: Artificial Intelligence (AI)
+Question: What is artificial intelligence?
+Answer: Artificial intelligence is a field of computing focused on building systems that perform tasks associated with human intelligence, such as understanding language, recognizing patterns, planning, and making predictions.
+
+ID: 012
+Topic: Artificial Intelligence (AI)
+Question: What is the difference between AI and automation?
+Answer: Automation follows predefined rules to perform tasks, while AI can use learned patterns or reasoning methods to handle tasks that may involve uncertainty. An AI system can also be part of an automated workflow.
+
+ID: 013
+Topic: Artificial Intelligence (AI)
+Question: What is machine perception?
+Answer: Machine perception is the ability of a computer system to interpret sensory inputs such as images, audio, video, or signals. Computer vision and speech recognition are common examples.
+
+ID: 014
+Topic: Artificial Intelligence (AI)
+Question: What is an expert system?
+Answer: An expert system is an AI program that uses a knowledge base and inference rules to provide recommendations or decisions in a specific domain. Its conclusions depend on the quality and coverage of its rules and knowledge.
+
+ID: 015
+Topic: Artificial Intelligence (AI)
+Question: What is natural language processing?
+Answer: Natural language processing, or NLP, is the area of AI concerned with enabling computers to process and generate human language. Common tasks include translation, summarization, classification, and question answering.
+
+ID: 016
+Topic: Artificial Intelligence (AI)
+Question: What is a recommendation system?
+Answer: A recommendation system predicts which items a user may find useful or interesting. It may use item features, user behavior, similarities between users, or a combination of these methods.
+
+ID: 017
+Topic: Artificial Intelligence (AI)
+Question: What is an AI model?
+Answer: An AI model is a computational system whose parameters or rules are used to produce outputs such as predictions, classifications, or generated content. Models are built or configured for particular tasks.
+
+ID: 018
+Topic: Artificial Intelligence (AI)
+Question: What is inference in AI?
+Answer: Inference is the process of using a trained or configured model to produce an output for new input data. For example, a language model performs inference when it generates an answer to a prompt.
+
+ID: 019
+Topic: Artificial Intelligence (AI)
+Question: What is explainable AI?
+Answer: Explainable AI refers to methods that help people understand why an AI system produced a particular output. Explanations can include influential features, examples, rules, or summaries of model behavior.
+
+ID: 020
+Topic: Artificial Intelligence (AI)
+Question: What are common limitations of AI systems?
+Answer: AI systems can make errors, reflect biases in data, fail on unfamiliar situations, and produce outputs that sound confident but are incorrect. Their performance depends on data quality, task design, evaluation, and human oversight.
+
+==============================================================================
+TOPIC: Machine Learning (ML)
+==============================================================================
+ID: 021
+Topic: Machine Learning (ML)
+Question: What is machine learning?
+Answer: Machine learning is a branch of AI in which models learn patterns from data to make predictions or decisions, rather than relying only on explicitly written rules.
+
+ID: 022
+Topic: Machine Learning (ML)
+Question: What is supervised learning?
+Answer: Supervised learning trains a model using examples that include input data and known target labels or values. The model learns to predict the target for new inputs.
+
+ID: 023
+Topic: Machine Learning (ML)
+Question: What is unsupervised learning?
+Answer: Unsupervised learning looks for structure in data without target labels. Common tasks include clustering, dimensionality reduction, and discovering associations.
+
+ID: 024
+Topic: Machine Learning (ML)
+Question: What is reinforcement learning?
+Answer: Reinforcement learning trains an agent to choose actions by interacting with an environment and receiving rewards or penalties. The goal is to learn a policy that maximizes long-term reward.
+
+ID: 025
+Topic: Machine Learning (ML)
+Question: What is a training dataset?
+Answer: A training dataset is the portion of data used to fit a machine-learning model. It should represent the problem the model will encounter, while avoiding leakage from evaluation data.
+
+ID: 026
+Topic: Machine Learning (ML)
+Question: Why are training, validation, and test sets separated?
+Answer: The training set fits model parameters, the validation set helps select models and tune settings, and the test set estimates final performance on unseen data. Keeping them separate reduces overly optimistic evaluation.
+
+ID: 027
+Topic: Machine Learning (ML)
+Question: What is overfitting?
+Answer: Overfitting occurs when a model learns details or noise specific to its training data and performs poorly on new data. It can be reduced through regularization, more representative data, simpler models, or suitable validation.
+
+ID: 028
+Topic: Machine Learning (ML)
+Question: What is underfitting?
+Answer: Underfitting occurs when a model is too simple or insufficiently trained to capture important patterns. It tends to perform poorly on both training data and unseen data.
+
+ID: 029
+Topic: Machine Learning (ML)
+Question: What is a feature in machine learning?
+Answer: A feature is an input variable used by a model to make a prediction. Features may be numerical, categorical, text-derived, image-derived, or otherwise represented in a machine-readable form.
+
+ID: 030
+Topic: Machine Learning (ML)
+Question: What is model evaluation?
+Answer: Model evaluation measures how well a model performs on data not used to fit it. Metrics depend on the task; examples include accuracy, precision, recall, F1 score, and mean squared error.
+
+==============================================================================
+TOPIC: Retrieval-Augmented Generation (RAG)
+==============================================================================
+ID: 031
+Topic: Retrieval-Augmented Generation (RAG)
+Question: What is Retrieval-Augmented Generation?
+Answer: Retrieval-Augmented Generation, or RAG, is an approach that retrieves relevant information from an external knowledge source and supplies it to a generative model to help produce a grounded answer.
+
+ID: 032
+Topic: Retrieval-Augmented Generation (RAG)
+Question: Why is RAG useful?
+Answer: RAG can connect a language model to a private or frequently updated knowledge collection. It can improve factual grounding and make answers traceable to retrieved source passages, though it does not guarantee correctness.
+
+ID: 033
+Topic: Retrieval-Augmented Generation (RAG)
+Question: What are the main stages of a RAG pipeline?
+Answer: A typical RAG pipeline ingests documents, splits them into chunks, creates embeddings, stores them in an index, retrieves relevant chunks for a query, and passes those chunks to a language model to generate an answer.
+
+ID: 034
+Topic: Retrieval-Augmented Generation (RAG)
+Question: What is document chunking in RAG?
+Answer: Chunking divides long documents into smaller passages that can be indexed and retrieved. Chunk size and overlap affect context, retrieval precision, and how much information fits into the model prompt.
+
+ID: 035
+Topic: Retrieval-Augmented Generation (RAG)
+Question: What is an embedding?
+Answer: An embedding is a numerical vector representation of content, such as a sentence or document chunk. Embeddings are designed so that semantic similarities can often be measured using vector distance or similarity.
+
+ID: 036
+Topic: Retrieval-Augmented Generation (RAG)
+Question: What is a vector database?
+Answer: A vector database stores vector embeddings and supports similarity search. In RAG, it is commonly used to find document chunks whose meanings are close to a user's query.
+
+ID: 037
+Topic: Retrieval-Augmented Generation (RAG)
+Question: What is semantic search?
+Answer: Semantic search retrieves content based on meaning rather than requiring exact keyword matches. It often uses embeddings to identify passages that are conceptually related to a query.
+
+ID: 038
+Topic: Retrieval-Augmented Generation (RAG)
+Question: What is hybrid search in RAG?
+Answer: Hybrid search combines lexical retrieval, such as keyword matching, with semantic vector retrieval. It can improve coverage when exact terms, names, or technical phrases matter alongside meaning.
+
+ID: 039
+Topic: Retrieval-Augmented Generation (RAG)
+Question: What is reranking in RAG?
+Answer: Reranking is a second-stage process that reorders retrieved passages using a relevance model. It aims to move the most useful evidence higher in the context supplied to the language model.
+
+ID: 040
+Topic: Retrieval-Augmented Generation (RAG)
+Question: How can RAG answer quality be evaluated?
+Answer: RAG quality can be evaluated by checking retrieval relevance, evidence coverage, answer correctness, faithfulness to sources, citation accuracy, and response usefulness. Testing should include representative and difficult queries.
+
+==============================================================================
+TOPIC: Prompt Engineering
+==============================================================================
+ID: 041
+Topic: Prompt Engineering
+Question: What is prompt engineering?
+Answer: Prompt engineering is the practice of designing and refining instructions and input context so that a language model produces outputs suited to a task.
+
+ID: 042
+Topic: Prompt Engineering
+Question: What are the parts of a clear prompt?
+Answer: A clear prompt commonly states the task, relevant context, constraints, desired output format, and criteria for a good answer. Examples can be added when the expected style or structure is specific.
+
+ID: 043
+Topic: Prompt Engineering
+Question: What is zero-shot prompting?
+Answer: Zero-shot prompting asks a model to perform a task using instructions alone, without providing worked examples in the prompt.
+
+ID: 044
+Topic: Prompt Engineering
+Question: What is few-shot prompting?
+Answer: Few-shot prompting includes a small number of input-output examples to demonstrate the expected task, pattern, or format.
+
+ID: 045
+Topic: Prompt Engineering
+Question: Why should prompts specify an output format?
+Answer: Specifying an output format makes results more consistent and easier to use. For example, requesting a table, JSON object, or numbered list can reduce ambiguity about presentation.
+
+ID: 046
+Topic: Prompt Engineering
+Question: What is role prompting?
+Answer: Role prompting frames the model as a particular kind of assistant, such as a tutor or code reviewer. It can guide tone and task focus, but it does not grant real-world credentials or guarantee expertise.
+
+ID: 047
+Topic: Prompt Engineering
+Question: What is chain-of-thought prompting?
+Answer: Chain-of-thought prompting is a family of techniques that encourages a model to reason through a problem in intermediate steps. For practical applications, asking for a concise explanation or verifiable steps is often more useful than requesting hidden internal reasoning.
+
+ID: 048
+Topic: Prompt Engineering
+Question: What is prompt injection?
+Answer: Prompt injection is an attempt to manipulate a model by placing instructions in user input or retrieved content that conflict with the application's intended instructions. Systems should treat untrusted content as data and enforce boundaries outside the prompt.
+
+ID: 049
+Topic: Prompt Engineering
+Question: How can a prompt reduce hallucinations?
+Answer: A prompt can ask the model to use only supplied evidence, identify missing information, distinguish facts from assumptions, and cite supporting passages. These instructions reduce risk but cannot eliminate hallucinations.
+
+ID: 050
+Topic: Prompt Engineering
+Question: How should prompts be tested?
+Answer: Prompts should be tested against a representative set of normal, edge-case, ambiguous, and adversarial inputs. Compare outputs against explicit quality criteria and revise based on repeatable failures.
+
+==============================================================================
+TOPIC: Context Engineering
+==============================================================================
+ID: 051
+Topic: Context Engineering
+Question: What is context engineering?
+Answer: Context engineering is the practice of selecting, organizing, and managing the information supplied to a model at inference time. It includes instructions, conversation history, retrieved documents, tool results, and structured data.
+
+ID: 052
+Topic: Context Engineering
+Question: How is context engineering different from prompt engineering?
+Answer: Prompt engineering focuses mainly on the wording and structure of instructions. Context engineering is broader: it manages all information available to the model, including what is included, excluded, prioritized, and updated.
+
+ID: 053
+Topic: Context Engineering
+Question: What is a context window?
+Answer: A context window is the amount of input and output text, measured in tokens, that a model can handle in one request. Material outside the available window cannot directly influence that request.
+
+ID: 054
+Topic: Context Engineering
+Question: Why is context selection important?
+Answer: Too much irrelevant context can distract a model, consume the token budget, and reduce the visibility of important evidence. Selecting concise, relevant information can improve response quality and efficiency.
+
+ID: 055
+Topic: Context Engineering
+Question: What is conversation summarization in context management?
+Answer: Conversation summarization compresses earlier messages into a shorter representation of important facts, decisions, and open tasks. A good summary preserves details needed for continuity without carrying every message forward.
+
+ID: 056
+Topic: Context Engineering
+Question: What is metadata filtering in retrieval?
+Answer: Metadata filtering restricts retrieval using attributes such as document type, date, author, topic, or access level. It helps narrow search results before or during similarity ranking.
+
+ID: 057
+Topic: Context Engineering
+Question: What is context compression?
+Answer: Context compression reduces the size of supplied information while preserving details relevant to the task. Techniques include summarization, removing duplication, and selecting key passages.
+
+ID: 058
+Topic: Context Engineering
+Question: What is context contamination?
+Answer: Context contamination occurs when irrelevant, misleading, conflicting, or untrusted information enters the model's context and affects its output. Source labeling, filtering, and instruction hierarchy help reduce this risk.
+
+ID: 059
+Topic: Context Engineering
+Question: How should conflicting sources be handled?
+Answer: A system should identify the conflict, compare source authority and freshness, and avoid silently combining incompatible claims. If the conflict cannot be resolved, the answer should state the uncertainty.
+
+ID: 060
+Topic: Context Engineering
+Question: How can context be kept current?
+Answer: Context can be kept current through scheduled document ingestion, version tracking, freshness metadata, deletion or replacement of obsolete chunks, and retrieval filters that favor current authoritative sources.
+
+==============================================================================
+TOPIC: AI Agents
+==============================================================================
+ID: 061
+Topic: AI Agents
+Question: What is an AI agent?
+Answer: An AI agent is a system that observes information, selects actions, and works toward a goal. It may use a language model, tools, memory, and control logic to complete tasks.
+
+ID: 062
+Topic: AI Agents
+Question: How is an AI agent different from a chatbot?
+Answer: A basic chatbot mainly responds to messages. An AI agent may also plan steps, call tools, inspect results, maintain task state, and take actions within defined permissions.
+
+ID: 063
+Topic: AI Agents
+Question: What is a tool in an AI agent?
+Answer: A tool is an external function or service an agent can call, such as a search service, calculator, database, or calendar API. Tool schemas define the inputs and outputs the agent is allowed to use.
+
+ID: 064
+Topic: AI Agents
+Question: What is the observe-plan-act cycle?
+Answer: The observe-plan-act cycle describes an agent workflow: gather information, decide what to do, perform an action, and inspect the result. The cycle can repeat until the goal is reached or a stopping condition occurs.
+
+ID: 065
+Topic: AI Agents
+Question: What is agent memory?
+Answer: Agent memory is stored information used across steps or sessions, such as task state, user-approved preferences, or summaries. Memory should be relevant, permission-aware, and correctable.
+
+ID: 066
+Topic: AI Agents
+Question: What is tool calling?
+Answer: Tool calling is when a model selects a defined external function and provides arguments for it. The application executes the function and returns its result to the model or workflow.
+
+ID: 067
+Topic: AI Agents
+Question: Why do AI agents need permissions?
+Answer: Permissions limit what an agent can read or change. Least-privilege access, confirmation for consequential actions, and audit logs reduce the impact of mistakes or misuse.
+
+ID: 068
+Topic: AI Agents
+Question: What is a multi-agent system?
+Answer: A multi-agent system contains multiple agents that coordinate or divide work. Agents may have different roles, but coordination adds complexity and does not automatically improve accuracy.
+
+ID: 069
+Topic: AI Agents
+Question: What is a stopping condition for an agent?
+Answer: A stopping condition defines when an agent should end its work, such as task completion, a maximum number of steps, a time limit, missing permissions, or an unresolved error.
+
+ID: 070
+Topic: AI Agents
+Question: How should an AI agent's actions be monitored?
+Answer: Agent actions should be logged and evaluated for correctness, authorization, cost, latency, and safety. High-impact actions should have appropriate human review and rollback procedures.
+
+==============================================================================
+TOPIC: Agentic AI
+==============================================================================
+ID: 071
+Topic: Agentic AI
+Question: What is Agentic AI?
+Answer: Agentic AI describes AI systems designed to pursue goals through multi-step workflows, making decisions and using tools or other resources with some degree of autonomy.
+
+ID: 072
+Topic: Agentic AI
+Question: How is Agentic AI different from generative AI?
+Answer: Generative AI produces content such as text, images, or code in response to input. Agentic AI uses AI capabilities in a workflow that may plan, call tools, observe results, and take further steps toward a goal.
+
+ID: 073
+Topic: Agentic AI
+Question: What is planning in Agentic AI?
+Answer: Planning is the process of breaking a goal into steps, identifying dependencies, and choosing actions. Plans should be checked against available tools, constraints, and changing conditions.
+
+ID: 074
+Topic: Agentic AI
+Question: What is human-in-the-loop control?
+Answer: Human-in-the-loop control requires a person to review, approve, or guide selected system decisions. It is especially important for irreversible, sensitive, or high-impact actions.
+
+ID: 075
+Topic: Agentic AI
+Question: What is autonomy in an AI system?
+Answer: Autonomy is the degree to which a system can choose and execute actions without step-by-step human direction. Greater autonomy requires stronger permissions, monitoring, and recovery controls.
+
+ID: 076
+Topic: Agentic AI
+Question: What is a guardrail in Agentic AI?
+Answer: A guardrail is a technical or procedural control that constrains system behavior. Examples include permission checks, input validation, spending limits, allowed-tool lists, and approval gates.
+
+ID: 077
+Topic: Agentic AI
+Question: Why can long-running agents fail?
+Answer: Long-running agents can fail because of incorrect plans, changing external data, tool errors, lost state, loops, or accumulated misunderstandings. Step limits, checkpoints, validation, and recovery paths help control these failures.
+
+ID: 078
+Topic: Agentic AI
+Question: What is agent orchestration?
+Answer: Agent orchestration coordinates tasks, tools, and possibly multiple agents. It defines which component acts, what information is passed, and how results are checked and combined.
+
+ID: 079
+Topic: Agentic AI
+Question: What is an agent evaluation benchmark?
+Answer: An agent evaluation benchmark is a set of tasks and scoring rules used to measure an agent's ability to complete goals. Useful evaluations track task success, reliability, safety, time, and resource use.
+
+ID: 080
+Topic: Agentic AI
+Question: What risks should be considered before deploying Agentic AI?
+Answer: Important risks include unauthorized actions, privacy leaks, prompt injection, incorrect decisions, excessive costs, and poor recovery from failures. Deployment should use limited permissions, testing, monitoring, and human oversight.
+
+==============================================================================
+TOPIC: Harness Engineering
+==============================================================================
+ID: 081
+Topic: Harness Engineering
+Question: What is harness engineering for AI systems?
+Answer: Harness engineering is the design of the surrounding software that makes an AI model or agent reliable in an application. It can include tool interfaces, state management, validation, retries, permissions, logging, and evaluation.
+
+ID: 082
+Topic: Harness Engineering
+Question: Why is a model harness needed?
+Answer: A model harness provides controls and infrastructure around model calls. It helps manage inputs, outputs, tools, failures, safety checks, and repeatable execution rather than relying on the model alone.
+
+ID: 083
+Topic: Harness Engineering
+Question: What is structured output validation?
+Answer: Structured output validation checks whether a model response follows a required schema, such as valid JSON with expected fields and data types. Invalid output can be rejected, repaired, or sent for another attempt.
+
+ID: 084
+Topic: Harness Engineering
+Question: What is a retry policy in an AI application?
+Answer: A retry policy defines when and how a failed operation is attempted again. It should distinguish temporary failures from permanent errors and use limits or backoff to avoid repeated harmful actions.
+
+ID: 085
+Topic: Harness Engineering
+Question: What is idempotency in tool execution?
+Answer: An operation is idempotent when repeating it has the same intended effect as performing it once. Idempotency keys or checks help prevent duplicate actions when requests are retried.
+
+ID: 086
+Topic: Harness Engineering
+Question: Why are logs important in AI harnesses?
+Answer: Logs record relevant inputs, outputs, tool calls, errors, and timing. They help developers debug failures, audit actions, measure performance, and improve the system while respecting privacy requirements.
+
+ID: 087
+Topic: Harness Engineering
+Question: What is a human approval gate?
+Answer: A human approval gate pauses a workflow until an authorized person approves a proposed action. It is useful for actions such as sending external messages, deleting data, or making purchases.
+
+ID: 088
+Topic: Harness Engineering
+Question: What is regression testing for prompts and agents?
+Answer: Regression testing reruns a fixed evaluation set after changes to prompts, models, tools, or code. It helps detect whether an update has broken behavior that previously worked.
+
+ID: 089
+Topic: Harness Engineering
+Question: What is graceful degradation in an AI system?
+Answer: Graceful degradation means the application provides a safe, reduced capability when a model or tool is unavailable. For example, it may show retrieved source material instead of generating an unsupported answer.
+
+ID: 090
+Topic: Harness Engineering
+Question: How does harness engineering improve reliability?
+Answer: Harness engineering improves reliability by validating data, constraining actions, managing state, handling errors, monitoring behavior, and testing end-to-end workflows. It cannot make an unreliable model perfectly correct.
+
+==============================================================================
+TOPIC: Quantum Computing
+==============================================================================
+ID: 091
+Topic: Quantum Computing
+Question: What is quantum computing?
+Answer: Quantum computing is a computing approach that uses quantum-mechanical systems to represent and process information. It may offer advantages for certain specialized problems, but it is not a faster replacement for every classical computer task.
+
+ID: 092
+Topic: Quantum Computing
+Question: What is a qubit?
+Answer: A qubit is the basic unit of quantum information. Unlike a classical bit, its state can be a quantum superposition of basis states, and measurement produces a classical result.
+
+ID: 093
+Topic: Quantum Computing
+Question: What is superposition?
+Answer: Superposition is a quantum principle in which a system can be described as a combination of multiple possible basis states. Measurement yields an outcome according to the probabilities defined by the state.
+
+ID: 094
+Topic: Quantum Computing
+Question: What is quantum entanglement?
+Answer: Entanglement is a quantum relationship in which the joint state of multiple particles cannot be described as independent states. Measurements can show correlations that have no classical equivalent.
+
+ID: 095
+Topic: Quantum Computing
+Question: What is a quantum gate?
+Answer: A quantum gate is an operation that changes the state of one or more qubits. Quantum circuits combine gates to implement a computation.
+
+ID: 096
+Topic: Quantum Computing
+Question: What is quantum measurement?
+Answer: Quantum measurement extracts a classical result from a quantum system. The outcome is probabilistic and depends on the quantum state and the measurement being performed.
+
+ID: 097
+Topic: Quantum Computing
+Question: What is a quantum circuit?
+Answer: A quantum circuit is a sequence of quantum gates, measurements, and sometimes classical control operations applied to qubits to perform a computation.
+
+ID: 098
+Topic: Quantum Computing
+Question: What is quantum decoherence?
+Answer: Quantum decoherence is the loss of quantum coherence due to interactions with the environment. It can damage quantum information and is a major challenge for building reliable quantum computers.
+
+ID: 099
+Topic: Quantum Computing
+Question: What is quantum error correction?
+Answer: Quantum error correction encodes logical quantum information across multiple physical qubits so that certain errors can be detected and corrected without directly measuring the encoded information in a destructive way.
+
+ID: 100
+Topic: Quantum Computing
+Question: What are potential applications of quantum computing?
+Answer: Potential applications include simulating quantum chemistry and materials, some optimization methods, and specific cryptographic or mathematical tasks. Practical advantage depends on hardware quality, problem size, and comparison with the best classical methods.
